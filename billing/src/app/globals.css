@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 250 255;       /* #F6FAFF */
+  --card: 255 255 255;     /* white */
+  --border: 226 232 240;   /* slate-200 */
+  --text: 15 23 42;        /* slate-900 */
+  --muted: 100 116 139;    /* slate-500 */
+  --primary: 47 125 255;   /* #2F7DFF */
+}
+
+html, body { height: 100%; }
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: rgb(var(--text));
+  background: rgb(var(--bg));
+}
+
+.card {
+  background: rgb(var(--card));
+  border: 1px solid rgb(var(--border) / 0.6);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.input {
+  border: 1px solid rgb(var(--border));
+  border-radius: 999px;
+  background: white;
+  padding: 10px 14px;
+  outline: none;
+}
+.input:focus {
+  border-color: rgb(var(--primary));
+  box-shadow: 0 0 0 4px rgba(47,125,255,.12);
+}
