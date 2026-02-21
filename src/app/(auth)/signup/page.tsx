@@ -21,7 +21,7 @@ export default function SignupPage() {
 
     const fd = new FormData(e.currentTarget);
     const payload = {
-      name: fd.get("businessName") as string,
+      name: fd.get("fullName") as string,
       email: fd.get("email") as string,
       password: fd.get("password") as string,
       businessName: fd.get("businessName") as string,
@@ -82,6 +82,11 @@ export default function SignupPage() {
 
         <Card className="w-full p-7">
           <form onSubmit={onSubmit} className="space-y-4">
+            <div>
+              <label className="text-xs font-semibold text-slate-700">Full Name</label>
+              <input name="fullName" className="input mt-2 w-full" placeholder="Alex Morgan" required />
+            </div>
+
             <div>
               <label className="text-xs font-semibold text-slate-700">Business Name</label>
               <input name="businessName" className="input mt-2 w-full" placeholder="Acme Studio" required />

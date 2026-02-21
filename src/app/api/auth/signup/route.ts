@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 
 export async function POST(request: NextRequest) {
     try {
-        const { name, email, password, businessName } = await request.json();
+        const { name, email, password, businessName, gstVatNumber, region, currency } = await request.json();
 
         // Validate input
         if (!name || !email || !password || !businessName) {
@@ -39,8 +39,9 @@ export async function POST(request: NextRequest) {
                 business: {
                     create: {
                         name: businessName,
-                        region: 'IN',
-                        currency: 'INR'
+                        region: region || 'IN',
+                        currency: currency || 'INR',
+                        gstVatNumber: gstVatNumber || null
                     }
                 }
             },
