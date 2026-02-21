@@ -59,10 +59,19 @@ export async function POST(request: NextRequest) {
             },
             { status: 201 }
         );
-    } catch (error) {
+    } catch (error: any) {
         console.error('Signup error:', error);
+
+        // Handle Prisma unique constraint errors
+        if (error.code === 'P2002') {
+            return NextResponse.json(
+                { error: 'User with this email already exists' },
+                { status: 409 }
+            );
+        }
+
         return NextResponse.json(
-            { error: 'Failed to create user' },
+            { error: error.message || 'Failed to create user' },
             { status: 500 }
         );
     }
