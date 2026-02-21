@@ -9,12 +9,12 @@ const getInitialData = (): AppData => ({
     user: {
         id: "user-1",
         email: "owner@demo.com",
-        name: "Alex Morgan",
+        name: "SUGANTHARAJAN",
         role: "OWNER",
     },
     business: {
         id: "business-1",
-        name: "SaaS Billing Co",
+        name: "Doni Zone",
         region: "IN",
         currency: "INR",
         gstVatNumber: "27ABCDE1234F1Z5",
