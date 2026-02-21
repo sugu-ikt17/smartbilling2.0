@@ -1,6 +1,11 @@
-﻿import { Bell, Search } from "lucide-react";
+﻿"use client";
+
+import { useSession } from "next-auth/react";
+import { Bell, Search } from "lucide-react";
 
 export default function Topbar() {
+  const { data: session } = useSession();
+
   return (
     <div className="flex items-center justify-between gap-4">
       <div>
@@ -23,7 +28,9 @@ export default function Topbar() {
 
         <div className="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-3 py-2">
           <div className="text-right leading-tight">
-            <div className="text-sm font-semibold">Alex Rivera</div>
+            <div className="text-sm font-semibold">
+              {session?.user?.name || "SUGANTHARAJAN"}
+            </div>
             <div className="text-xs text-slate-500">Owner</div>
           </div>
           <div className="h-9 w-9 rounded-full bg-slate-200" />

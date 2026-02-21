@@ -18,7 +18,8 @@ export const authOptions: NextAuthOptions = {
 
                 try {
                     const user = await prisma.user.findUnique({
-                        where: { email: credentials.email }
+                        where: { email: credentials.email },
+                        include: { business: true }
                     });
 
                     if (!user) {
@@ -37,7 +38,8 @@ export const authOptions: NextAuthOptions = {
                     return {
                         id: user.id,
                         email: user.email,
-                        name: user.name
+                        name: user.name,
+                        businessName: user.business?.name
                     };
                 } catch (error) {
                     console.error('Auth error:', error);
@@ -58,12 +60,14 @@ export const authOptions: NextAuthOptions = {
         async jwt({ token, user }) {
             if (user) {
                 token.id = (user as any).id;
+                token.businessName = (user as any).businessName;
             }
             return token;
         },
         async session({ session, token }) {
             if (token && session.user) {
                 session.user.id = token.id as string;
+                (session.user as any).businessName = token.businessName as string;
             }
             return session;
         }

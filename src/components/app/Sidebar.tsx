@@ -1,4 +1,7 @@
-﻿import Link from "next/link";
+﻿"use client";
+
+import { useSession } from "next-auth/react";
+import Link from "next/link";
 import { LayoutGrid, FileText, CreditCard, Receipt, BarChart3, Settings } from "lucide-react";
 
 const nav = [
@@ -11,15 +14,20 @@ const nav = [
 ];
 
 export default function Sidebar() {
+  const { data: session } = useSession();
+  const businessName = (session?.user as any)?.businessName || "Doni Zone";
+
   return (
     <aside className="card h-fit overflow-hidden">
       <div className="p-5">
         <div className="flex items-center gap-3">
           <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#2F7DFF] text-white font-bold">
-            SB
+            {businessName.substring(0, 2).toUpperCase()}
           </div>
           <div>
-            <div className="text-sm font-semibold">SaaS Billing</div>
+            <div className="text-sm font-semibold truncate max-w-[150px]">
+              {businessName}
+            </div>
             <div className="text-xs text-slate-500">Business Plan</div>
           </div>
         </div>
